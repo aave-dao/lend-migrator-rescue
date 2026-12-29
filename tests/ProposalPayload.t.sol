@@ -26,7 +26,7 @@ contract ProposalPayloadTest is Test {
   ProposalPayload public payload;
 
   function setUp() public {
-    vm.createSelectFork(vm.rpcUrl('mainnet'));
+    vm.createSelectFork(vm.rpcUrl('mainnet'), 25059069);
 
     migratorImpl = new LendToAaveMigrator(AAVE, LEND, LEND_AAVE_RATIO, ECOSYSTEM_RESERVE);
     migratorProxy = IInitializableAdminUpgradeabilityProxy(migratorProxyAddress);
